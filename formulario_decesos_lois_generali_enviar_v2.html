@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seguro de Decesos – Formulario | Lois González (Generali)</title>
+<style>
+  :root{--generali-red:#E30613;--generali-dark:#B20510;--text:#222;--muted:#666;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f6f6f6;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif}
+  .topbar{background:var(--generali-red);color:#fff;display:flex;gap:14px;align-items:center;padding:18px 16px}
+  .topbar img{height:36px;width:auto;filter:brightness(0) invert(1)}
+  .topbar .id h1{margin:0;font-size:18px;font-weight:800;letter-spacing:.2px}
+  .topbar .id p{margin:3px 0 0;font-size:13px;opacity:.95}
+  main{max-width:720px;margin:24px auto;padding:0 16px 40px}
+  .card{background:var(--card);border:1px solid #eee;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.06)}
+  .card .head{padding:18px 20px;background:linear-gradient(135deg,var(--generali-red),var(--generali-dark));color:#fff}
+  .card .head h2{margin:0;font-size:18px}
+  form{padding:20px}
+  label{display:block;font-weight:700;font-size:14px;margin:8px 0 6px}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:15px;background:#fff}
+  .hint{font-size:12px;color:var(--muted);margin-top:5px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row-1{grid-template-columns:1fr}
+  .actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+  button{cursor:pointer;border:none;border-radius:10px;padding:12px 16px;font-weight:800;font-size:15px}
+  .primary{background:var(--generali-red);color:#fff}
+  .secondary{background:#efefef;color:#222}
+  .ok{background:#e7f8ec;border:1px solid #bfe8cb;color:#155d2c;padding:12px 14px;border-radius:10px;margin:12px 20px 0;display:none}
+  footer{max-width:720px;margin:8px auto 40px;padding:0 16px;color:#777;font-size:12px}
+  @media (max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <img alt="Generali" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Assicurazioni_Generali_logo.svg/512px-Assicurazioni_Generali_logo.svg.png" />
+    <div class="id">
+      <h1>Lois González – Asesor Generali</h1>
+      <p>Seguro de Decesos · Solicita información</p>
+    </div>
+  </div>
+
+  <main>
+    <section class="card">
+      <div class="head"><h2>Formulario de solicitud</h2></div>
+      <form id="fsForm" action="https://formspree.io/f/xrbokola" method="POST">
+        <!-- 1) Fecha de nacimiento -->
+        <div class="row-1 row">
+          <div>
+            <label for="dob">Fecha de nacimiento</label>
+            <input id="dob" name="Fecha de nacimiento" type="date" required />
+          </div>
+        </div>
+
+        <!-- 2) Código postal -->
+        <div class="row-1 row">
+          <div>
+            <label for="cp">Código postal</label>
+            <input id="cp" name="Código postal" type="text" inputmode="numeric" pattern="\d{5}" placeholder="Ej. 36393" required />
+            <p class="hint">Introduce 5 dígitos.</p>
+          </div>
+        </div>
+
+        <!-- 3) Nombre -->
+        <div class="row-1 row">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="Nombre" type="text" placeholder="Nombre y apellidos" required />
+          </div>
+        </div>
+
+        <!-- 4) Email -->
+        <div class="row-1 row">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="Email" type="email" placeholder="tucorreo@ejemplo.com" required />
+          </div>
+        </div>
+
+        <!-- 5) Teléfono -->
+        <div class="row-1 row">
+          <div>
+            <label for="tel">Teléfono</label>
+            <input id="tel" name="Teléfono" type="tel" placeholder="Ej. 986 47 53 20" required />
+          </div>
+        </div>
+
+        <!-- Hidden fields -->
+        <input type="hidden" name="_subject" value="Solicitud Seguro Decesos – Instagram" />
+        <input type="hidden" name="_language" value="es" />
+
+        <div class="actions">
+          <button class="primary" type="submit">Enviar</button>
+          <button class="secondary" type="reset">Limpiar</button>
+        </div>
+      </form>
+      <div id="okMsg" class="ok">Tu solicitud se ha enviado correctamente. Te contactaré lo antes posible.</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Protección de datos: tus datos serán tratados para atender tu solicitud de información de Seguro de Decesos por parte de Lois González (Asesor Generali).</p>
+  </footer>
+
+<script>
+  // Submit via AJAX to keep user on the page and show confirmation
+  const form = document.getElementById('fsForm');
+  const ok = document.getElementById('okMsg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const endpoint = form.getAttribute('action');
+    const fd = new FormData(form);
+    try {
+      const res = await fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd });
+      if (res.ok) {
+        form.reset();
+        ok.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        alert('No se pudo enviar. Inténtalo de nuevo en unos minutos.');
+      }
+    } catch (err) {
+      alert('Error de conexión. Inténtalo de nuevo.');
+    }
+  });
+</script>
+</body>
+</html>
